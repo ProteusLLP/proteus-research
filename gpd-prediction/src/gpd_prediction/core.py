@@ -27,7 +27,7 @@ def fit_log(logx,step=.5):
     best,k,ls=0.,-1.,m
     e=-np.log(np.mean(r))-1.
     if e>best: best,k,ls=e,0.,m+np.log(np.mean(r))
-    hi=max(12.,-lr[0]+5.)
+    hi=max(12.,-1.25*lr[0]+10.)
     z0,f0=-8.,-np.inf; z1=z0+step; f1,_=profile(z1,r,lr)
     while z1<hi:
         z2=z1+max(step, .08*z1 if z1>12 else step); f2,_=profile(z2,r,lr)
