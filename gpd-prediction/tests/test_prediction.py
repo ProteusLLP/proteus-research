@@ -39,3 +39,14 @@ def test_interpolation():
     w=(1/n-1/n1)/(1/n0-1/n1)
     expected=w*log_factor(n0,a,.13,allow_unvalidated=True)+(1-w)*log_factor(n1,a,.13,allow_unvalidated=True)
     assert log_factor(n,a,.13,allow_unvalidated=True)==pytest.approx(expected)
+
+
+def test_highest_coverage():
+    x=np.random.default_rng(27).exponential(size=750)
+    assert np.isfinite(upper_bound(x,.9995,return_log=True))
+
+def test_provisional_guard():
+    r=next(r for r in available_grid() if r['accepted']=='0')
+    n,a=int(r['n']),float(r['alpha'])
+    with pytest.raises(ValueError,match='Provisional'): log_factor(n,a,.2)
+    assert np.isfinite(log_factor(n,a,.2,allow_unvalidated=True))
