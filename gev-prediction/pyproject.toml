@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+[project]
+name = "proteus-gev-prediction"
+version = "0.1.0"
+description = "Numerically calibrated frequentist GEV prediction bounds"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24", "scipy>=1.10", "numba>=0.59"]
+[project.optional-dependencies]
+test = ["pytest>=7"]
+[tool.setuptools.packages.find]
+where = ["src"]
+[tool.setuptools.package-data]
+gev_prediction = ["factors.json"]
