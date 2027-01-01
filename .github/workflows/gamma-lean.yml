@@ -1,0 +1,41 @@
+name: Gamma prediction formal proof
+
+on:
+  pull_request:
+    paths:
+      - "gamma_prediction/lean/**"
+      - ".github/workflows/gamma-lean.yml"
+  push:
+    branches: [main]
+    paths:
+      - "gamma_prediction/lean/**"
+      - ".github/workflows/gamma-lean.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+      - uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: gamma_prediction/lean
+          auto-config: "false"
+          build: "true"
+          test: "false"
+          lint: "false"
+          use-mathlib-cache: "true"
+          use-github-cache: "false"
+      - name: Audit the final theorems
+        working-directory: gamma_prediction/lean
+        shell: bash
+        run: |
+          set -euo pipefail
+          lake env lean GammaPredictionComplete.lean | tee axiom-audit.log
+          for theorem in gamma_exact_upper_all inversion_unique_all predictionShare_unique_all; do
+            grep -Fx "'GammaPrediction.Denominator.${theorem}' depends on axioms: [propext, Classical.choice, Quot.sound]" axiom-audit.log
+          done

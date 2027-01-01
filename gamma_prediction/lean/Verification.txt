@@ -1,0 +1,177 @@
+Verification on 2026-12-30; Lean 4.19.0, pinned mathlib c44e0c8ee63ca166450922a373c7409c5d26b00b.
+Original six source modules rebuilt with lake (from the successful build sections before testing new modules).
+ℹ [2928/2935] Built GammaPredictionEndpointProof
+info: ././././GammaPredictionEndpointProof.lean:972:0: 'GammaPrediction.augmentation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GammaPredictionEndpointProof.lean:973:0: 'GammaPrediction.conditional_cdf_parameter_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GammaPredictionEndpointProof.lean:974:0: 'GammaPrediction.conditional_pit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GammaPredictionEndpointProof.lean:975:0: 'GammaPrediction.law_uniform_of_cdf' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GammaPredictionEndpointProof.lean:976:0: 'GammaPrediction.betaPairDensity_strictAnti' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GammaPredictionEndpointProof.lean:977:0: 'GammaPrediction.productDensity_strictAnti' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GammaPredictionEndpointProof.lean:978:0: 'GammaPrediction.gamma_data_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GammaPredictionEndpointProof.lean:979:0: 'GammaPrediction.gamma_monotone_from_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GammaPredictionEndpointProof.lean:980:0: 'GammaPrediction.gamma_exact_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GammaPredictionEndpointProof.lean:1059:0: 'GammaPrediction.branchNumerator_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GammaPredictionEndpointProof.lean:1060:0: 'GammaPrediction.branch_ratio_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GammaPredictionEndpointProof.lean:1128:0: 'GammaPrediction.tilted_branch_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GammaPredictionEndpointProof.lean:1129:0: 'GammaPrediction.convolution_poly_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GammaPredictionEndpointProof.lean:1130:0: 'GammaPrediction.tendsto_of_positive_poly_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GammaPredictionEndpointProof.lean:1165:0: 'GammaPrediction.convolution_family_poly_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GammaPredictionEndpointProof.lean:1196:0: 'GammaPrediction.tilted_density_tendsto_from_branches' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GammaPredictionEndpointProof.lean:1216:0: 'GammaPrediction.branch_ratio_limit_of_poly_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GammaPredictionEndpointProof.lean:1271:0: 'GammaPrediction.J_tendsto_zero_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GammaPredictionEndpointProof.lean:1272:0: 'GammaPrediction.J_tendsto_one_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GammaPredictionEndpointProof.lean:1273:0: 'GammaPrediction.predictive_endpoints_from_polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2929/2935] Built GammaBranchGeometry
+info: ././././GammaBranchGeometry.lean:101:0: 'GammaPrediction.Branches.delta_increasing' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GammaBranchGeometry.lean:102:0: 'GammaPrediction.Branches.branch_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GammaBranchGeometry.lean:186:0: 'GammaPrediction.Branches.weight_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GammaBranchGeometry.lean:187:0: 'GammaPrediction.Branches.two_branch_substitution' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GammaBranchGeometry.lean:227:0: 'GammaPrediction.Branches.tail_numerators' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GammaBranchGeometry.lean:293:0: 'GammaPrediction.Branches.tilted_numerators_antitone' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2930/2935] Built GammaDensity
+info: ././././GammaDensity.lean:209:0: 'GammaPrediction.Density.conditional_share_from_recursion' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GammaDensity.lean:210:0: 'GammaPrediction.Density.translated_J_ac' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GammaDensity.lean:211:0: 'GammaPrediction.Density.step_ac' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GammaDensity.lean:212:0: 'GammaPrediction.Density.joint_density_of_ac' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GammaDensity.lean:213:0: 'GammaPrediction.Density.conditional_section' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GammaDensity.lean:293:0: 'GammaPrediction.Density.reference_conditional_cdf' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2931/2935] Built GammaDenominator
+info: ././././GammaDenominator.lean:143:0: 'GammaPrediction.Denominator.tilted_positive_increasing' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2932/2935] Built GammaCalibration
+info: ././././GammaCalibration.lean:108:0: 'GammaPrediction.Density.reference_pit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GammaCalibration.lean:132:0: 'GammaPrediction.Density.tilted_reference_pit' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2933/2935] Built GammaRegularity
+info: ././././GammaRegularity.lean:105:0: 'GammaPrediction.Denominator.productLaw_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././GammaRegularity.lean:106:0: 'GammaPrediction.Denominator.density_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+New source modules checked using lake env lean <module>.lean -o .lake/build/lib/lean/<module>.olean.
+----- product-direct6.log -----
+GammaProductIdentification.lean:156:40: warning: unused variable `hg`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+'GammaPrediction.Denominator.map_product_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GammaPrediction.Denominator.productLaw_density_of_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GammaPrediction.Denominator.dispersionLaw_density_of_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+----- shape-direct4.log -----
+Try this: ring_nf
+GammaShapeTilt.lean:62:24: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'GammaPrediction.Density.shapeShare_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GammaPrediction.Density.tiltedDispersion_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GammaPrediction.Density.recursively_tilted_pit' depends on axioms: [propext, Classical.choice, Quot.sound]
+----- sampling-direct3.log -----
+GammaSamplingBridge.lean:22:4: warning: try 'simp' instead of 'simpa'
+note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
+'GammaPrediction.Sampling.gamma_totalShare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GammaPrediction.Sampling.totalShare_map_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GammaPrediction.Sampling.gamma_beta_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+----- normalized-direct2.log -----
+'GammaPrediction.Density.shapeShareLaw_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GammaPrediction.Density.shapeDispersion_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GammaPrediction.Density.shape_recursive_pit' depends on axioms: [propext, Classical.choice, Quot.sound]
+----- iid-final3.log -----
+'GammaPrediction.Sampling.iid_summary_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GammaPrediction.Sampling.iid_augShare_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GammaPrediction.Sampling.iid_gamma_score_pit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GammaPrediction.Sampling.iid_splitLast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GammaPrediction.Sampling.step_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GammaPrediction.Sampling.sampleStep_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+All the listed new-module checks exited without a Lean error; audited theorems use the standard foundations only.
+Final lakefile declares both new root targets. The source checks above were made individually; a separate clean lake build of the final package was not run.
+
+=== Further inversion continuation, 30 December 2026 ===
+Lean 4.19.0, same pinned mathlib revision. All nine new modules checked individually using lake env lean <module>.lean -o .lake/build/lib/lean/<module>.olean.
+
+--- limits ---
+'GammaPrediction.Denominator.tilted_tendsto_atTop' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+--- point ---
+'GammaPrediction.Denominator.K_normalizer' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+--- analytic ---
+GammaAnalyticInversion.lean:94:40: warning: unused variable `hs`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+'GammaPrediction.Denominator.G_strictMono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GammaPrediction.Denominator.G_limits' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+--- cont ---
+'GammaPrediction.Denominator.G_continuousAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+--- cover ---
+'GammaPrediction.Denominator.exact_upper_from_inversion' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+--- theorem ---
+'GammaPrediction.Denominator.inversion_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GammaPrediction.Denominator.gamma_exact_upper_n_ge_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GammaPrediction.Denominator.predictionShare_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+--- two ---
+'GammaPrediction.Denominator.reference_two_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+--- delta ---
+'GammaPrediction.Branches.deltaMinus_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GammaPrediction.Branches.deltaPlus_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GammaPrediction.branchNumerator_continuousOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GammaPrediction.inversion_from_continuous_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+--- twocal ---
+'GammaPrediction.Denominator.iid_two_pit' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+All nine new source checks succeeded. The final audited theorems have no sorryAx or nonstandard axioms. No sorry, admit, or axiom declarations occur in the project source (grep check). The complete project was not independently rebuilt from a fresh checkout.
+
+--- Base density continuation, 31 December 2026 ---
+--- beta ---
+'GammaPrediction.Denominator.betaLaw_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+--- compact ---
+'GammaPrediction.Denominator.compact_moment_ext' depends on axioms: [propext, Classical.choice, Quot.sound]
+--- moments ---
+'GammaPrediction.Denominator.actualMoment_eq_betaMoment' depends on axioms: [propext, Classical.choice, Quot.sound]
+--- euler ---
+GammaBaseEuler.lean:9:41: warning: unused variable `ha`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+GammaBaseEuler.lean:9:52: warning: unused variable `hb`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+GammaBaseEuler.lean:19:59: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+GammaBaseEuler.lean:19:59: warning: 'ring' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+'GammaPrediction.Denominator.beta_product_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+--- base ---
+'GammaPrediction.Denominator.base_law_eq_beta_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GammaPrediction.Denominator.three_observation_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GammaPrediction.Denominator.gamma_exact_upper_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+--- Two-observation singular integrals ---
+--- twoint ---
+GammaTwoIntegrability.lean:46:39: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+GammaTwoIntegrability.lean:46:39: warning: 'ring' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+'GammaPrediction.Denominator.twoScaled_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+--- twoscaled ---
+'GammaPrediction.Denominator.branchTwo_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GammaPrediction.Denominator.branchTwo_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+--- twonorm ---
+GammaTwoNormalizer.lean:54:32: warning: unused variable `hs`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+'GammaPrediction.Denominator.KTwo_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GammaPrediction.Denominator.twoNormalizer_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+--- Two-observation inversion ---
+GammaTwoInversion.lean:68:35: warning: unused variable `hs`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+'GammaPrediction.Denominator.KTwo_normalizer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GammaPrediction.Denominator.twoInversion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GammaPrediction.Denominator.gamma_exact_upper_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+--- Unified theorem (31 December 2026) ---
+'GammaPrediction.Denominator.gamma_exact_upper_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GammaPrediction.Denominator.inversion_unique_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GammaPrediction.Denominator.predictionShare_unique_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+All new modules compiled successfully against the existing Lean 4.19.0
+mathlib build, using lake env lean with explicit olean output.
+Each final audited result depends only on propext, Classical.choice,
+Quot.sound. Source audit: no sorry, admit, or axiom declarations.
+The updated lakefile default target is GammaPredictionComplete.
+No independent clean rebuild or numerical implementation verification
+was performed in this continuation.

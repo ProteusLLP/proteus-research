@@ -1,11 +1,21 @@
 # Gamma Prediction Intervals
 
-This folder considers the calculation exact frequentist prediction intervals for a two parameter Gamma distribution when
+This folder considers the calculation of exact frequentist prediction intervals for a two-parameter Gamma distribution when
 both parameters are unknown.
 
-This directory contains the paper, reproduction code, numerical experiments,
-diagnostic implementations, generated tables, and an installable Python
-package.
+This directory contains the paper, its formal proof in Lean, reproduction code,
+numerical experiments, diagnostic implementations, generated tables, and an
+installable Python package.
+
+## Paper and formal verification
+
+- [Paper (PDF)](paper/gamma_prediction_interval_final.pdf) and [LaTeX source](paper/gamma_prediction_interval_final.tex).
+- [Lean formalisation](lean/README.md): exact upper-bound coverage and unique
+  inversion for all sample sizes n ≥ 2, with both Gamma parameters unknown.
+  The pinned Lean/Mathlib project has no admitted proofs and the final axiom
+  audits contain only the three standard Lean foundational axioms. It verifies
+  the mathematical theorem, not the numerical approximation used by the Python
+  implementation.
 
 The distributable package is isolated under [`python/`](python/):
 
