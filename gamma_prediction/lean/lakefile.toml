@@ -1,0 +1,98 @@
+name = "gamma_prediction_lean"
+version = "0.1.0"
+defaultTargets = ["GammaPredictionComplete"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "c44e0c8ee63ca166450922a373c7409c5d26b00b"
+
+[[lean_lib]]
+name = "GammaPredictionEndpointProof"
+
+[[lean_lib]]
+name = "GammaDensity"
+
+[[lean_lib]]
+name = "GammaCalibration"
+
+[[lean_lib]]
+name = "GammaBranchGeometry"
+
+[[lean_lib]]
+name = "GammaDenominator"
+
+[[lean_lib]]
+name = "GammaRegularity"
+
+[[lean_lib]]
+name = "GammaProductIdentification"
+
+[[lean_lib]]
+name = "GammaShapeTilt"
+
+[[lean_lib]]
+name = "GammaSamplingBridge"
+
+[[lean_lib]]
+name = "GammaNormalizedTilt"
+
+[[lean_lib]]
+name = "GammaIIDSampling"
+
+[[lean_lib]]
+name = "GammaInversionLimits"
+
+[[lean_lib]]
+name = "GammaPointwise"
+
+[[lean_lib]]
+name = "GammaAnalyticInversion"
+
+[[lean_lib]]
+name = "GammaInversionContinuity"
+
+[[lean_lib]]
+name = "GammaInversionCoverage"
+
+[[lean_lib]]
+name = "GammaInversionTheorem"
+
+[[lean_lib]]
+name = "GammaTwoObservation"
+
+[[lean_lib]]
+name = "GammaBranchContinuity"
+
+[[lean_lib]]
+name = "GammaTwoCalibration"
+
+[[lean_lib]]
+name = "GammaBaseBeta"
+
+[[lean_lib]]
+name = "GammaCompactMoment"
+
+[[lean_lib]]
+name = "GammaBaseMoments"
+
+[[lean_lib]]
+name = "GammaBaseEuler"
+
+[[lean_lib]]
+name = "GammaBaseIdentity"
+
+[[lean_lib]]
+name = "GammaTwoIntegrability"
+
+[[lean_lib]]
+name = "GammaTwoScaled"
+
+[[lean_lib]]
+name = "GammaTwoNormalizer"
+
+[[lean_lib]]
+name = "GammaTwoInversion"
+
+[[lean_lib]]
+name = "GammaPredictionComplete"

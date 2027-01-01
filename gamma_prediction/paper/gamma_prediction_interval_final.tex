@@ -50,11 +50,11 @@ The one-sided prediction interval has the form
 \]
 where the multiplier $M_{n,p}(D_n)$ depends only on the sample size $n$, the nominal coverage level $p$ and 
 a scale-free measure of the observed dispersion $D_n$. 
-We show that the prediction set is an interval with a unique finite upper prediction limit.
+We show that the prediction set is an interval with a unique finite upper prediction limit for every $n\ge2$. The exact upper-bound theorem and its inversion have also been formally verified in Lean.
 
 The calculation depends on a one-dimensional density $\ell_m$, related by a logarithmic transformation to the 
 geometric-to-arithmetic mean ratio distribution studied by Glaser. We numerically evaluate the prediction intervals 
-using convergent series representations for small and moderate sample sizes and a saddlepoint-centred contour inversion for larger samples. Tables of exact lower and upper multipliers are provided for rapid lookup and interpolation, with exact scalar inversion available where required.
+using convergent series representations for small and moderate sample sizes and a saddlepoint-centred contour inversion for larger samples. Numerical values of the exact lower and upper multipliers are provided for rapid lookup and interpolation, with direct scalar inversion available where required.
 Large-scale Monte Carlo simulation checks the numerical implementation over a wide range of sample sizes, shape parameters and prediction probabilities.
 
 We illustrate the method using a small, well-known data set of aircraft air-conditioning failures from reliability theory. A Python implementation is available.
@@ -186,6 +186,7 @@ For each $\alpha>0$, let $\ell_{m,\alpha}$ denote the density of $T_m$ under $\D
  \ell_m(t)=\ell_{m,1}(t).
  \label{eq:ell_definition}
 \end{equation}
+Throughout, we use the density versions continuous on $(0,\infty)$ and set them to zero for $t\le0$. The value assigned at zero is immaterial to integration, including when the right-hand density limit is infinite. Appendix~\ref{app:monotonicity} establishes the pointwise normalisation required below.
 Since
 \[
  T_m=-m\log\!\left(
@@ -314,7 +315,7 @@ For every $\alpha,\theta>0$ and $n\ge2$, the conditional density of
 \[
  Q=\frac{Y}{S_n+Y}
 \]
-given $T_{n+1}=t$, for $t>0$, is independent of both unknown Gamma parameters. It is
+given $T_{n+1}=t$ has a version, defined for every $t>0$, that is independent of both unknown Gamma parameters. For $0<q<1$ it is
 \begin{equation}
  f_n(q\mid t)
  =\frac{n(1-q)^{n-1}\ell_n(t-J_n(q))}
@@ -339,7 +340,7 @@ Equation \eqref{eq:joint_after_cancel} shows directly that, at fixed $t$, the fa
  \ell_{n+1,\alpha}(t)
  =\kappa_{n+1}(\alpha)e^{-(\alpha-1)t}\ell_{n+1}(t).
 \]
-Restoring the common factor from the preceding calculation and using $\Gamma(n+1)=n\Gamma(n)$, division by this marginal density gives \eqref{eq:conditional_density}; integration gives \eqref{eq:conditional_cdf}. The scale parameter $\theta$ has already disappeared because $Q$ and $T_{n+1}$ depend only on normalised proportions.
+Restoring the common factor from the preceding calculation and using $\Gamma(n+1)=n\Gamma(n)$, division by the marginal density gives \eqref{eq:conditional_density} for almost every $t>0$. The identity \eqref{eq:pointwise_normaliser} in Appendix~\ref{app:monotonicity} ensures that the specified density version is normalised for every $t>0$; it is zero outside $(0,1)$. Integration gives \eqref{eq:conditional_cdf} for $0\le q\le1$, extended by zero to the left and one to the right. The scale parameter $\theta$ has already disappeared because $Q$ and $T_{n+1}$ depend only on normalised proportions.
 \end{proof}
 
 \subsection{The exact predictive quantile}
@@ -371,7 +372,7 @@ conditionally on $T_{n+1}$ and hence also unconditionally, for every $\alpha,\th
 \end{theorem}
 
 \begin{proof}
-For each fixed value $T_{n+1}=t$, Theorem~\ref{thm:conditional_law} gives the true continuous conditional distribution function of $Q$. The conditional probability integral transform is therefore Uniform$(0,1)$. Integrating over $T_{n+1}$ preserves that distribution.
+For almost every conditioning value $T_{n+1}=t$, Theorem~\ref{thm:conditional_law} gives the true continuous conditional distribution function of $Q$. The conditional probability integral transform is therefore Uniform$(0,1)$. Integrating over $T_{n+1}$ preserves that distribution.
 \end{proof}
 
 Consequently, for $0\le a<b\le1$,
@@ -391,10 +392,10 @@ For every $n\ge2$ and every $d>0$, the map
 \[
  q\longmapsto G_{n,d}(q)
 \]
-is strictly increasing on $(0,1)$, with limits $0$ as $q\downarrow0$ and $1$ as $q\uparrow1$.
+is continuous and strictly increasing on $(0,1)$, with limits $0$ as $q\downarrow0$ and $1$ as $q\uparrow1$.
 \end{theorem}
 
-A proof is given in Appendix~\ref{app:monotonicity}. Theorem~\ref{thm:pit} gives exact coverage of the set \eqref{eq:exact_set}; Theorem~\ref{thm:monotonicity} shows that this set is an ordinary interval.
+A proof is given in Appendix~\ref{app:monotonicity}. Theorem~\ref{thm:pit} gives exact coverage of the set \eqref{eq:exact_set}; Theorem~\ref{thm:monotonicity} shows that this set is an ordinary interval. The case $d=0$ may be assigned any measurable convention, since it occurs with probability zero under the assumed model.
 
 For fixed $n$ and $d$, let $q_p$ be the unique solution of
 \begin{equation}
@@ -614,7 +615,7 @@ gives
  =p+\frac{B_d(x)}{n}+O(n^{-2}),
  \label{eq:estimative_coverage_error}
 \end{equation}
-with $B_d$ exactly as in \eqref{eq:B_d}. Vidoni's adjustment therefore changes the multiplier by $-B_d(x)/\{n g_a(x)\}$, giving \eqref{eq:large_n_quantile}. Thus the exact conditional expansion agrees through order $n^{-1}$ with the classical higher-order modification of the estimative prediction limit, while the present construction gives exact finite-sample coverage.
+with $B_d$ as in \eqref{eq:B_d}. Vidoni's adjustment changes the multiplier by $-B_d(x)/\{n g_a(x)\}$, giving \eqref{eq:large_n_quantile}. Thus the exact conditional expansion agrees through order $n^{-1}$ with the classical higher-order modification of the estimative prediction limit, while the present construction gives exact finite-sample coverage.
 
 \subsection{Large observed dispersion}
 
@@ -651,19 +652,51 @@ then
  \qquad d\to\infty.
  \label{eq:large_d_upperbranch}
 \end{equation}
-At $p=p_n^*$, $M_{n,p}(d)\to1$.
+At $p=p_n^*$, $M_{n,p}(d)\to n$.
 \end{proposition}
 
 \paragraph{Derivation.}
-Let the branch level satisfy $a=nd\rho+O(1)$ for fixed $\rho\ge0$. After writing $r=nd\,u$, the branch integrals are over the fixed interval $0\le u\le1$. The leading-residue ratios are bounded there by an integrable function independent of $d$, so dominated convergence justifies passing the leading residue \eqref{eq:ell_tail} through the integrals in \eqref{eq:lower_branch_formula}--\eqref{eq:upper_branch_formula}. This gives the limiting lower-branch probability and upper-branch survival probability
+Put $s=nd$ and $A_n=(n-1)/n^{n-1}$, and let $I_n(s)=\int_0^s\widetilde\ell_n(v)\dd v$ as in \eqref{eq:I_n}. For $\rho>0$ and $a/s$ in a compact neighbourhood of $\rho$, the branch distances approach $1$ and $n$, respectively, with exponentially small errors. The leading residue and the lower-degree terms of its polynomial give $I_n(s)=A_n s^{n-1}/(n-1)+O(s^{n-2})$ and $\widetilde\ell_{n+1}(s+a)=A_{n+1}(s+a)^{n-1}\{1+O(s^{-1})\}$. These estimates also hold for $n=2$, since its square-root singularity is integrable. The lower-branch probability and upper-branch survival probability therefore equal
 \[
- \frac{n}{(n+1)(1+\rho)^{n-1}}
+ \frac{n}{(n+1) (1+a/s)^{n-1}}+O(s^{-1})
  \quad\hbox{and}\quad
- \frac{1}{(n+1)(1+\rho)^{n-1}},
+ \frac{1}{(n+1) (1+a/s)^{n-1}}+O(s^{-1}),
 \]
-respectively. Solving these equations for $\rho$ gives \eqref{eq:rho_minus} and \eqref{eq:rho_plus}. Finally, on the lower branch $J_n(q)= (n+1)\log(n/(n+1))-\log M+o(1)$, while on the upper branch $J_n(q)=n\log M-(n+1)\log(n+1)+o(1)$. Since the branch calculation determines $a=nd\rho+O(1)$, these relations give \eqref{eq:large_d_lowerbranch} and \eqref{eq:large_d_upperbranch}. At $\rho=0$ the limiting branch mass is $p_n^*$ and $M\to1$.
+respectively. The limiting functions have non-zero derivatives at their positive roots, so monotone inversion gives $a=s\rho_\pm(p)+O(1)$ for $p\ne p_n^*$. The relations between $J_n$ and the log multiplier at the two endpoints then give \eqref{eq:large_d_lowerbranch} and \eqref{eq:large_d_upperbranch}.
 
-The transition is sharp. For a 95 per cent upper prediction limit, $p=0.95$ lies above $p_n^*$ for $n\le18$, equals it at $n=19$, and lies below it for $n\ge20$. The limits $n\to\infty$ and $d\to\infty$ are therefore not interchangeable.
+At the transition $p=p_n^*$, the leading-order terms alone cannot identify the limiting share. For $a\ge0$ define the integrable branch corrections
+\[
+ H_-(a)=\int_a^\infty\left(\frac1{\delta_-(v)}-1\right)\dd v,
+ \qquad
+ H_+(a)=\int_a^\infty\left(\frac1{\delta_+(v)}-\frac1n\right)\dd v.
+\]
+Here $q_\pm(0)=1/(n+1)$; using \eqref{eq:Jprime} to change variables gives
+\[
+ H_-(a)=-(n+1)\log(1-q_-(a)),
+ \qquad
+ H_+(a)=-\frac{n+1}{n}\log q_+(a).
+\]
+For fixed $a$, the upper numerator in \eqref{eq:upper_branch_formula}, before multiplication by $C_n$, is
+\[
+ N_+(s,a)=\frac{I_n(s)}n+A_n s^{n-2}H_+(a)+o(s^{n-2}).
+\]
+The lower numerator has the corresponding expansion with $I_n(s)$ and $H_-(a)$. To justify the correction term, split the integral of the branch correction at $r=s/2$. On the first part the leading-residue bound gives dominated convergence after division by $s^{n-2}$; on the second part the branch correction decays exponentially and $\int_0^{s/2}\widetilde\ell_n(v)\dd v=O(s^{n-1})$. This includes $n=2$. By the zero-shift normalisation \eqref{eq:pointwise_normaliser},
+\[
+ \frac{\widetilde\ell_{n+1}(s+a)}{C_n}
+ =\left(1+\frac1n\right)I_n(s+a)
+ +A_n s^{n-2}\{H_-(0)+H_+(0)\}+o(s^{n-2}).
+\]
+For a fixed upper-branch share $q=q_+(a)$, use
+$I_n(s+a)-I_n(s)=a A_n s^{n-2}+o(s^{n-2})$ to obtain
+\begin{align*}
+ &(n+1)N_+(s,a)-\frac{\widetilde\ell_{n+1}(s+a)}{C_n}\\
+ &\qquad=A_n s^{n-2}\left\{(n+1)H_+(a)-\frac{n+1}{n}a-H_-(0)-H_+(0)\right\}
+ +o(s^{n-2})\\
+ &\qquad=A_n s^{n-2}(n+1)\log\left(\frac{1-q}{q}\right)+o(s^{n-2}).
+\end{align*}
+Thus for fixed upper-branch $q<1/2$ the survival probability eventually exceeds $1/(n+1)$, whereas for $q>1/2$ it is eventually smaller. Strict monotonicity brackets the solution on either side of $1/2$. Hence $q_{p_n^*}\to1/2$ and $M_{n,p_n^*}(d)\to n$.
+
+The transition is sharp. For a 95 per cent upper prediction limit, $p=0.95$ lies above $p_n^*$ for $n\le18$, equals it at $n=19$ (where the limiting multiplier is 19), and lies below it for $n\ge20$. The limits $n\to\infty$ and $d\to\infty$ are therefore not interchangeable.
 
 \subsection{Extreme tails at fixed sample size}
 
@@ -917,16 +950,18 @@ Another is to apply the same augmented-conditioning idea to other multi-paramete
 There are also possible extensions within the Gamma family. Regression or hierarchical formulations would allow covariates or related samples to contribute information about shape and scale. In those settings exact finite-sample elimination of all nuisance parameters may no longer be possible, but the present construction provides a useful benchmark and suggests how conditioning and prior information might be combined. The transformation result in Section~3 similarly invites exact or calibrated prediction for other positive families generated from Gamma variables.
 
 \section*{AI usage acknowledgement}
-OpenAI's ChatGPT was used as a research and writing assistant during preparation of this paper, including assistance with algebraic checking, numerical implementation and editorial refinement. The author reviewed the resulting arguments, calculations and text and takes responsibility for the content.
+OpenAI's ChatGPT was used as a research and writing assistant during preparation of this paper, including assistance with algebraic checking, numerical implementation, formalisation in Lean and editorial refinement. The author reviewed the resulting arguments, calculations and text and takes responsibility for the content.
 
 \section*{Data and software availability}
-Software for calculating the prediction intervals and reproducing the numerical examples in this paper is available at \url{https://github.com/ProteusLLP/proteus-research/tree/main/gamma_prediction}. The installable Python project is contained in the \texttt{python} subdirectory and requires only NumPy and SciPy. It includes extensive pre-built critical-value tables. The script \texttt{reproduce\_paper.py} reproduces the deterministic tables and examples by default and provides explicit options for the Monte Carlo validation.
+Software for calculating the prediction intervals and reproducing the numerical examples in this paper is available at \url{https://github.com/ProteusLLP/proteus-research/tree/main/gamma_prediction}. The installable Python project is contained in the \texttt{python} subdirectory and requires only NumPy and SciPy. It includes extensive pre-built critical-value tables. The script \texttt{reproduce\_paper.py} reproduces the deterministic tables and examples by default and provides options for the Monte Carlo validation.
+
+The \texttt{lean} subdirectory contains the formalisation of the finite-sample upper prediction bound and unique inversion for all $n\ge2$. The entry point \texttt{GammaPredictionComplete.lean} uses Lean 4.19.0 and a pinned Mathlib revision. Its final theorems establish exact coverage under the original independent Gamma experiment and the existence and uniqueness of the interior share solving \eqref{eq:q_quantile}. The axiom audit reports only Lean's usual foundational axioms (propositional extensionality, classical choice and quotient soundness), with no admitted lemmas. The formalisation uses the integral density versions and the branch argument; it does not verify the series and contour evaluations, asymptotic expansions, floating-point inversion or interpolation.
 
 \appendix
 \section{Monotonicity of the one-sided inversion}
 \label{app:monotonicity}
 
-Fix $s=nd>0$ and let $q_0=1/(n+1)$. For each $a>0$, let $q_-(a)<q_0<q_+(a)$ be the two solutions of $J_n(q)=a$. Thus $q_-(a)$ decreases and $q_+(a)$ increases with $a$.
+Fix $s=nd>0$ and let $q_0=1/(n+1)$. For each $a>0$, let $q_-(a)<q_0<q_+(a)$ be the two solutions of $J_n(q)=a$. Thus $q_-(a)$ decreases and $q_+(a)$ increases with $a$. At $a=0$ set $q_-(0)=q_+(0)=q_0$.
 
 The kernel in \eqref{eq:conditional_density} contains the weight $n(1-q)^{n-1}$. Its contribution after transforming from $q$ to $a=J_n(q)$ on either branch is
 \begin{equation}
@@ -960,7 +995,7 @@ and the notation $\delta_\pm(a)$ from \eqref{eq:delta},
  C_n=\left(\frac{n}{n+1}\right)^{n+1}.
  \label{eq:wfactor}
 \end{equation}
-Both $\delta_-(a)$ and $\delta_+(a)$ are strictly increasing: as $a$ increases, $q_-(a)$ decreases away from $1/(n+1)$ and $q_+(a)$ increases away from it.
+Both $\delta_-(a)$ and $\delta_+(a)$ are continuous and strictly increasing on $(0,\infty)$: as $a$ increases, $q_-(a)$ decreases away from $1/(n+1)$ and $q_+(a)$ increases away from it. Taylor expansion at the non-degenerate minimum gives $J_n(q)\sim (n+1)^3(q-q_0)^2/(2n)$ as $q\to q_0$. Thus $\delta_\pm(a)\sim\sqrt{2na/(n+1)}$ as $a\downarrow0$.
 
 The remaining ingredient is a monotonicity property of $\ell_m$.
 
@@ -971,7 +1006,7 @@ For every integer $m\ge3$, the function
  t\longmapsto \widetilde\ell_m(t)=e^t\ell_m(t)
  \label{eq:tilted_ell}
 \end{equation}
-is strictly increasing on $(0,\infty)$.
+is positive, continuous and strictly increasing on $(0,\infty)$, and tends to infinity as $t\to\infty$.
 \end{lemma}
 
 \begin{proof}
@@ -1007,14 +1042,16 @@ Substituting $x=z+(1-z)u$ gives
  [z+(1-z)u]^{-b}u^{b-1}(1-u)^{a-1}\dd u.
  \label{eq:product_beta_density2}
 \end{equation}
-Differentiation under the integral sign yields
-\begin{equation}
- f_Z'(z)
- =-ab^2\int_0^1
- (1-u)[z+(1-z)u]^{-b-1}u^{b-1}(1-u)^{a-1}\dd u<0.
- \label{eq:product_beta_derivative}
-\end{equation}
-Hence $f_3$ is strictly decreasing.
+The integrand is positive, continuous in $z$ and strictly decreasing in $z$ for every $0<u<1$. On a compact subinterval of $(0,1)$ it is dominated by a constant times the integrable beta kernel $u^{b-1}(1-u)^{a-1}$. Thus $f_3$ is positive, continuous and strictly decreasing. Moreover, taking $a=1/3$, $b=2/3$ and restricting the integral to $z<u<1/2$, where $z+(1-z)u\le2u$, gives
+\[
+ f_3(z)\ge \frac29\,2^{-2/3}\log\left(\frac{1}{2z}\right),
+ \qquad 0<z<1/2.
+\]
+In particular $f_3(z)\to\infty$ as $z\downarrow0$. The base-law identification can alternatively be established without Gauss's multiplication formula: from the independent stick factors $W_1,W_2$ in \eqref{eq:Z_induction}, the moments of $Z_3$ and of $XY$ obey the same recurrence
+\[
+ m_0=1,\qquad m_{j+1}=\frac{(j+1)^2}{(j+4/3)(j+5/3)}m_j.
+\]
+Both laws are supported on $[0,1]$, so equality of all moments implies equality of their laws. This is the route used in the Lean formalisation.
 
 For the induction step, Dirichlet stick breaking gives
 \begin{equation}
@@ -1032,20 +1069,57 @@ where $Q\sim\Bet(1,m)$ is independent of $(R_i)\sim\Dir_m(1,\ldots,1)$. Thus
 \end{equation}
 The arithmetic-geometric mean inequality gives $0<W_m\le1$. If $Z$ has a decreasing density on $(0,1)$ and $W\in(0,1]$ is independent, then
 \begin{equation}
- f_{WZ}(z)=\int_{[z,1]}w^{-1}f_Z(z/w)\,\mu_W(\dd w)
+ f_{WZ}(z)=\int_{(z,1]}w^{-1}f_Z(z/w)\,\mu_W(\dd w)
  \label{eq:scaled_density}
 \end{equation}
-is decreasing: increasing $z$ both reduces the integration domain and decreases the integrand on the common domain. In the present case $W_m$ has positive density on subintervals of $(0,1)$, so strict decrease is inherited. Induction from $m=3$ completes the proof.
+is decreasing: increasing $z$ both reduces the integration domain and decreases the integrand on the common domain. In the present case $W_m$ has positive probability in every open subinterval of $(0,1)$ and no atoms, so positivity and strict decrease are inherited. The integral defines a continuous version: for $z$ in a neighbourhood bounded below by $c>0$, the integrand on its support is bounded by $c^{-1} f_m(c)$, and the moving boundary $w=z$ has measure zero. Divergence is inherited as well, since restricting the integral to $1/2<w<1$ gives $f_{m+1}(z)\ge \Pp(W_m>1/2) f_m(2z)$ for $z<1/2$. Induction from $m=3$ completes the proof.
 \end{proof}
 
-We can now prove Theorem~\ref{thm:monotonicity}. On the lower branch, the event $Q\le q_-(a)$ is equivalent to being on the lower branch with $J_n(Q)\ge a$. Conditional on $T_{n+1}=s+a$,
+\paragraph{Pointwise normalisation.}
+Define the positive-support density versions through \eqref{eq:ell_f_relation} and the product recursion \eqref{eq:scaled_density} for $m\ge3$. The joint density under the reference law is
+\[
+ K_n(t,q)=n(1-q)^{n-1}\ell_n(t-J_n(q)),\qquad 0<q<1,
+\]
+and we claim that
+\begin{equation}
+ \int_0^1 K_n(t,q)\dd q=\ell_{n+1}(t),\qquad t>0.
+ \label{eq:pointwise_normaliser}
+\end{equation}
+The equality almost everywhere follows from the reference joint law. For $n\ge3$ it holds pointwise: in \eqref{eq:scaled_density} take $z=e^{-t}$, $w=e^{-J_n(q)}$ and integrate against the $\Bet(1,n)$ law of $q$. Then $w>z$ is equivalent to $J_n(q)<t$, and $e^t\ell_n(t-J_n(q))=w^{-1}f_n(z/w)$ on this set. This also proves integrability at every $t>0$.
+
+The case $n=2$ requires separate treatment because $\widetilde\ell_2(v)=1/(2\sqrt{1-e^{-v}})$ for $v>0$, from \eqref{eq:ell2}. On each branch, the cubic identity \eqref{eq:e_minus_J} gives
+\[
+ 1-e^{-v}=\frac{\delta_-(v)^2(3+\delta_-(v))}{4}
+         =\frac{\delta_+(v)^2(3-\delta_+(v))}{4}.
+\]
+Since $0<\delta_-<1$ and $0<\delta_+<2$, both distances are at least $\sqrt{1-e^{-v}}$. Also $e^v\ge1+v$ implies $1-e^{-v}\ge v/(1+M)$ for $0<v\le M$. Define the shifted branch integrals
+\[
+ N_\pm(s,a)=\int_0^s\frac{\widetilde\ell_n(s-r)}{\delta_\pm(a+r)}\dd r,
+ \qquad s>0,\ a\ge0.
+\]
+Rescaling $r=su$ and using monotonicity of the distances, for $n=2$ and $0<s\le M$ the integrand satisfies
+\begin{equation}
+ 0< \frac{s\,\widetilde\ell_2(s(1-u))}{\delta_\pm(a+su)}
+ \le \frac{1+M}{2\sqrt{u(1-u)}},\qquad 0<u<1.
+ \label{eq:two_dominating}
+\end{equation}
+The right-hand side is integrable, so both branch integrals are finite and positive, and $s\mapsto N_\pm(s,0)$ is continuous for $s>0$ by dominated convergence. Branch substitution and exclusion of the single central share, which has measure zero, give
+\[
+ e^t\int_0^1 K_2(t,q)\dd q=C_2\{N_-(t,0)+N_+(t,0)\}.
+\]
+The right-hand side is continuous on $(0,\infty)$ and equals $\widetilde\ell_3(t)$ almost everywhere by the reference marginal identity. Since $\widetilde\ell_3$ is continuous there, equality holds everywhere. This proves \eqref{eq:pointwise_normaliser} also for $n=2$.
+
+\paragraph{Strict monotonicity and continuity.}
+For all $n\ge3$, the branch integrals $N_\pm(s,a)$ are finite: $\widetilde\ell_n(s-r)\le\widetilde\ell_n(s)$, while $1/\delta_\pm(r)=O(r^{-1/2})$ near zero. For $n=2$ finiteness follows from \eqref{eq:two_dominating}. For every $n\ge2$ the integrals are positive and non-increasing in $a$, with continuous dependence on $a\ge0$ by dominated convergence using the integrable zero-shift integrand. In particular the limiting values as $a\downarrow0$ are the values at $a=0$.
+
+On the lower branch, the event $Q\le q_-(a)$ is equivalent, up to a null boundary, to being on the lower branch with $J_n(Q)>a$. Conditional on $T_{n+1}=s+a$,
 \begin{equation}
  G_{n,d}(q_-(a))
  =\frac{\displaystyle\int_a^{a+s}\omega_-(r)\ell_n(a+s-r)\dd r}
         {\ell_{n+1}(a+s)}.
  \label{eq:lower_monotone_start}
 \end{equation}
-Using \eqref{eq:wfactor}, changing variable $r=a+u$, and multiplying numerator and denominator by $e^{a+s}$ gives exactly \eqref{eq:lower_branch_formula}. Its numerator is strictly decreasing in $a$ because $\delta_-$ is increasing, while its denominator is strictly increasing by Lemma~\ref{lem:tilted_increasing}, since $n+1\ge3$. Hence $G_{n,d}(q_-(a))$ decreases with $a$. Since $q_-(a)$ also decreases, $G_{n,d}(q)$ increases on $(0,q_0)$.
+Using \eqref{eq:wfactor}, changing variable $r=a+u$, and multiplying numerator and denominator by $e^{a+s}$ gives exactly \eqref{eq:lower_branch_formula}, namely $C_nN_-(s,a)/\widetilde\ell_{n+1}(s+a)$. The numerator is positive and non-increasing, while the denominator is positive and strictly increasing by Lemma~\ref{lem:tilted_increasing}, since $n+1\ge3$. The ratio is therefore strictly decreasing in $a$. Since $q_-(a)$ also decreases, $G_{n,d}$ increases strictly on $(0,q_0]$.
 
 On the upper branch,
 \begin{equation}
@@ -1054,18 +1128,9 @@ On the upper branch,
         {\ell_{n+1}(a+s)},
  \label{eq:upper_monotone_start}
 \end{equation}
-which gives \eqref{eq:upper_branch_formula}. The same argument shows that the survival probability decreases with $a$, so $G_{n,d}(q_+(a))$ increases with $a$ and therefore with $q$. Continuity at $q_0$ joins the two branches. It remains to check the limits at the ends of the interval. From the leading residue \eqref{eq:ell_tail},
-\[
- e^t\ell_m(t)\sim \frac{m-1}{m^{m-1}}t^{m-2},
- \qquad t\to\infty.
-\]
-Substitution in the two branch expressions shows that, as $a\to\infty$,
-\[
- G_{n,d}(q_-(a))=O(a^{-(n-1)}),
- \qquad
- 1-G_{n,d}(q_+(a))=O(a^{-(n-1)}).
-\]
-Since $q_-(a)\downarrow0$ and $q_+(a)\uparrow1$, it follows that $G_{n,d}(q)\to0$ as $q\downarrow0$ and $G_{n,d}(q)\to1$ as $q\uparrow1$. This also proves that, for every $0<p<1$, the corresponding upper prediction multiplier is finite, and completes the proof.
+which gives \eqref{eq:upper_branch_formula}. By the same reasoning the survival probability decreases strictly with $a$, so $G_{n,d}$ increases strictly on $[q_0,1)$. At $a=0$ both branch expressions agree with the CDF and survival probability at $q_0$ by substitution and \eqref{eq:pointwise_normaliser}; the single point $q_0$ has zero conditional mass. Thus continuity at $a=0$ gives continuity through $q_0$ and strict increase on the whole interval.
+
+Finally, as $a\to\infty$ both numerators are bounded by their finite zero-shift values, while $\widetilde\ell_{n+1}(s+a)\to\infty$. Since $q_-(a)\downarrow0$ and $q_+(a)\uparrow1$, the two branch expressions give $G_{n,d}(q)\to0$ and $G_{n,d}(q)\to1$ at the respective endpoints. Extending by these limits yields a continuous map on $[0,1]$ with a unique interior solution for each $0<p<1$. In particular the upper prediction multiplier is finite. This completes the proof of Theorem~\ref{thm:monotonicity} without relying on the residue asymptotics.
 
 \section{Derivation of the series for \texorpdfstring{$\ell_m$}{ell-m}}
 \label{app:density_series}
@@ -1107,10 +1172,10 @@ From \eqref{eq:laplace_transform},
  \{\log\Gamma(w)-\log\Gamma(w+a_j)\}.
  \label{eq:logL_sum}
 \end{equation}
-For $|\arg w|<\pi$, the standard Gamma-ratio expansion may be written
+For $w\to\infty$ in closed sectors $|\arg w|\le\pi-\epsilon$ with $\epsilon>0$, the standard Gamma-ratio asymptotic expansion is
 \begin{equation}
  \log\Gamma(w)-\log\Gamma(w+a)
- =-a\log w+
+ \sim-a\log w+
  \sum_{i=1}^{\infty}
  \frac{(-1)^{i+1}\{B_{i+1}-B_{i+1}(a)\}}
       {i(i+1)w^i},
@@ -1134,7 +1199,7 @@ gives
 Consequently,
 \begin{equation}
  \log\mathcal L_m(z)
- =\log C_m-\frac{m-1}{2}\log w+
+ \sim\log C_m-\frac{m-1}{2}\log w+
  \sum_{i=1}^{\infty}y_i^{(m)}w^{-i},
  \label{eq:logL_expansion}
 \end{equation}
@@ -1146,7 +1211,7 @@ with
 \end{equation}
 Only odd $i$ contribute, apart from the zero Bernoulli terms implicit in this expression.
 
-Define $b_j^{(m)}$ by
+These inverse-power expansions are asymptotic rather than convergent series in $w^{-1}$. Define $b_j^{(m)}$ by the identity of formal power series
 \begin{equation}
  \exp\left(\sum_{i=1}^{\infty}y_i^{(m)}u^i\right)
  =\sum_{j=0}^{\infty}b_j^{(m)}u^j.
@@ -1163,16 +1228,34 @@ Differentiating \eqref{eq:b_generating} and equating coefficients gives
 Thus
 \begin{equation}
  \mathcal L_m(z)
- =C_m\sum_{j=0}^{\infty}b_j^{(m)}(z+1)^{-\{(m-1)/2+j\}}.
+ \sim C_m\sum_{j=0}^{\infty}b_j^{(m)}(z+1)^{-\{(m-1)/2+j\}}.
  \label{eq:L_power}
 \end{equation}
-Using
+To pass from this asymptotic expansion to a convergent density series, use the beta-product representation \eqref{eq:beta_product}. The tilted density of $-\log U_j$ is
+\[
+ a_j(1-e^{-t})^{a_j-1}
+ =a_j t^{a_j-1}h(t)^{a_j-1},\qquad
+ h(t)=\frac{1-e^{-t}}t,\quad h(0)=1.
+\]
+The function $h$ is analytic and has no zeros in the disk $|t|<2\pi$, so the powers defined by its analytic logarithm are also analytic there. Writing $A=\sum_j a_j=(m-1)/2$, convolution of these tilted densities and the substitution $t_j=t u_j$ give
+\[
+ \widetilde\ell_m(t)=t^{A-1}H_m(t),\qquad
+ H_m(t)=\int_{\sum u_j=1,\ u_j>0}
+ \prod_{j=1}^{m-1}a_j u_j^{a_j-1}h(tu_j)^{a_j-1}\,\dd u_1\cdots\dd u_{m-2}.
+\]
+Here $u_{m-1}=1-\sum_{j=1}^{m-2}u_j$; for $m=2$ the integral is understood as a single factor. On every compact subdisk of $|t|<2\pi$ the analytic factors in the integrand are uniformly bounded; the Dirichlet weight is integrable since all $a_j>0$. Consequently $H_m$ is analytic in that disk and its Taylor series converges there.
+
+Write $H_m(t)=\sum_{j\ge0}h_j t^j$. The Laplace transform of $\widetilde\ell_m$ at $w=z+1$ is $\mathcal L_m(z)$. Integrating its Taylor expansion near the origin against $e^{-wt}$, for real $w\to+\infty$, gives the asymptotic expansion
+\[
+ \mathcal L_m(z)\sim\sum_{j\ge0}h_j\Gamma(A+j)w^{-(A+j)}.
+\]
+Indeed, the local Taylor remainder is of higher order after integration, and the contribution bounded away from zero is exponentially small because the transform is finite at any fixed positive $w$. Here the elementary Laplace pair is
 \begin{equation}
  \mathcal L^{-1}[(z+1)^{-a}](t)
- =\frac{e^{-t}t^{a-1}}{\Gamma(a)},
+ =\frac{e^{-t}t^{a-1}}{\Gamma(a)}.
  \label{eq:inverse_basic}
 \end{equation}
-term-by-term inversion gives \eqref{eq:glaser_series}, with
+Uniqueness of the asymptotic coefficients, compared with \eqref{eq:L_power}, now gives $h_j=C_m b_j^{(m)}/\Gamma(A+j)$. Thus \eqref{eq:glaser_series} is a convergent density expansion, with
 \begin{equation}
  v_j^{(m)}=
  \frac{\Gamma((m-1)/2)\,b_j^{(m)}}
@@ -1184,7 +1267,8 @@ Using Gauss's multiplication formula, the prefactor in \eqref{eq:glaser_series} 
  \frac{(m-1)!(2\pi)^{(m-1)/2}}
  {m^{m-1/2}\Gamma((m-1)/2)}.
 \]
-The expansion above determines the coefficients of the inverted series, while Glaser's analysis establishes convergence of the resulting density series for $0<t<2\pi$ and justifies the term-by-term inversion on this interval. For $m=2$ it sums to the closed form
+This derivation distinguishes the asymptotic Gamma-ratio expansion from the resulting convergent expansion of the density on $0<t<2\pi$, consistent with Glaser \cite{Glaser1976}.
+For $m=2$ it sums to the closed form
 \begin{equation}
  \ell_2(t)=\frac{e^{-t}}{2\sqrt{1-e^{-t}}}.
  \label{eq:ell2}
@@ -1196,7 +1280,13 @@ The transform \eqref{eq:laplace_transform} has a pole of order $m-1$ at
 \[
  z=-(r+1),\qquad r=0,1,2,\ldots.
 \]
-For $t>0$, inverse Laplace integration may be closed to the left. Indeed, Stirling's formula for Gamma ratios gives $\mathcal L_m(z)=O(|z|^{-(m-1)/2})$ uniformly on vertical lines away from the poles, while $e^{zt}$ supplies exponential decay as $\Re z\to-\infty$. Taking rectangular contours whose vertical sides avoid the poles therefore makes the remaining contour integral vanish. Hence the density is the sum of the residues of $e^{zt}\mathcal L_m(z)$ at these poles. The explicit coefficient formulae below also show at most polynomial growth in $r$, so the factor $e^{-(r+1)t}$ makes the resulting residue series absolutely convergent for every $t>0$. Put $\xi=z+r+1$ and define
+For $t>0$, inverse Laplace integration may be closed to the left. Write $w=1+z$ and $A=(m-1)/2$. On left vertical lines $\Re w=-R-1/2$, for integer $R\ge1$, the reflection identity
+\[
+ \frac{\Gamma(w)}{\Gamma(w+a)}
+ =\frac{\sin\pi(w+a)}{\sin\pi w}
+  \frac{\Gamma(1-w-a)}{\Gamma(1-w)}
+\]
+and the Gamma-ratio asymptotic expansion in the right half-plane give $\mathcal L_m(z)=O((R+|\Im w|)^{-A})$. The sine ratios are uniformly bounded on these lines, and their first derivatives decay exponentially in $|\Im w|$. Differentiation along the vertical line therefore gives a bound of order $(R+|\Im w|)^{-A-1}+e^{-2\pi|\Im w|}(R+|\Im w|)^{-A}$ for the derivative of the transform. Integration by parts against $e^{it\Im w}$ shows that the remaining vertical integral is $O(e^{-(R+3/2)t}R^{-A}/t)$, including when the initial Bromwich integral is only conditionally convergent. For each fixed $R$ the horizontal contour contributions vanish as their heights tend to infinity by the Gamma-ratio estimate on bounded real strips. Hence the density is the sum of the residues of $e^{zt}\mathcal L_m(z)$ at these poles. The explicit coefficient formulae below also show at most polynomial growth in $r$, so the factor $e^{-(r+1)t}$ makes the resulting residue series absolutely convergent for every $t>0$. Put $\xi=z+r+1$ and define
 \begin{equation}
  H_{m,r}(\xi)=\xi^{m-1}\mathcal L_m(-(r+1)+\xi).
  \label{eq:H_def}
@@ -1346,7 +1436,7 @@ The identity
  \qquad z=\frac y{\bar X},
  \label{eq:J_z}
 \end{equation}
-is used away from the minimum, with \texttt{logaddexp} used to avoid rounding against the simplex boundary when $|w|$ is large. Near $w=0$, the coordinate $v=(n+1)q-1$ is evaluated using \texttt{expm1}, and $J_n$ is evaluated from \eqref{eq:J_v_series}; this avoids cancellation and gives $J_n(0)=0$ exactly in floating-point arithmetic. Root finding is bracketed. Lower probabilities and upper survival probabilities are inverted directly on the logarithmic probability scale in extreme tails, so $w$ remains available even when $y/\bar X$ is outside ordinary floating-point range.
+is used away from the minimum, with \texttt{logaddexp} used to avoid rounding against the simplex boundary when $|w|$ is large. Near $w=0$, the coordinate $v=(n+1)q-1$ is evaluated using \texttt{expm1}, and $J_n$ is evaluated from \eqref{eq:J_v_series}; this avoids cancellation and gives $J_n(q)=0$ at $w=0$ (that is, at $q=1/(n+1)$) exactly in floating-point arithmetic. Root finding is bracketed. Lower probabilities and upper survival probabilities are inverted directly on the logarithmic probability scale in extreme tails, so $w$ remains available even when $y/\bar X$ is outside ordinary floating-point range.
 
 For repeated calculation, tabulate $w_{n,p}(d)=\log M_{n,p}(d)$ at every required integer $n$. When several probabilities are required at fixed $(n,d)$, the quadrature nodes, values of $\widetilde\ell_n$ and Jacobian factors are formed once; each further probability then requires only weighted sums and scalar root finding. For each stored $n$, a tensor-product interpolating spline is fitted to $w$ using $\log d$ and the logit of $p$ as coordinates, with degree five in both coordinates. The lower tail is more nearly linear after interpolating $\log(-w)$ against $\log(-\log p)$; this transformed surface is used below $p=0.225$ and blended smoothly into the central surface over $0.225\le p\le0.25$. No extrapolation is used outside the tabulated range.
 
@@ -1356,11 +1446,11 @@ The distributed table contains every integer $n=3,\ldots,50$, together with
 \]
 At every stored sample size, the production grid has 99 dispersion values from $10^{-6}$ to 50 and 17 critical probability levels from 0.001 to 0.999. The lookup is intended for these probability levels, so that only dispersion is interpolated in production use. Dispersion cells are equally subdivided in the interpolation coordinate. Omitting probability-refinement nodes reduces the refined table by 84.1 per cent relative to the former 107-level grid. The packaged density-grid scalar backend is supported through $n=200$ within its resource range $t\le12000$; contour inversion is selected automatically above $n=200$ or when that resource range is exceeded.
 
-For $n\in\{3,5,10,20,50,55,75,100\}$ and log-uniform $d$ on $[0.025,1.5]$, fixed-seed checks at the stored probability levels gave maximum relative multiplier errors of $0.218$, $0.030$ and $0.107$ parts per million for the lower, central and upper groups, respectively. A separate 300-point holdout sampled all 17 levels and split dispersion into $[10^{-6},0.025]$, $[0.025,10]$ and $[10,50]$; its maximum error was $0.498$ parts per million. A systematic check at the transformed midpoint of every dispersion cell, for all 56 sample sizes and all 17 probability levels (93,296 points), gave maximum error $3.18$ parts per million, at $n=3$, $d=0.0118921$ and $p=0.0025$; the random-holdout maximum is therefore not a global bound. Values at the stored dispersion nodes are calculated directly, rather than interpolated. Inputs outside $d\in[10^{-6},50]$ or $p\in[0.001,0.999]$ are rejected rather than extrapolated; the exact scalar API does not use interpolation and remains available throughout its supported numerical range.
+For $n\in\{3,5,10,20,50,55,75,100\}$ and log-uniform $d$ on $[0.025,1.5]$, fixed-seed checks at the stored probability levels gave maximum relative multiplier errors of $0.218$, $0.030$ and $0.107$ parts per million for the lower, central and upper groups, respectively. A separate 300-point holdout sampled all 17 levels and split dispersion into $[10^{-6},0.025]$, $[0.025,10]$ and $[10,50]$; its maximum error was $0.498$ parts per million. A systematic check at the transformed midpoint of every dispersion cell, for all 56 sample sizes and all 17 probability levels (93,296 points), gave maximum error $3.18$ parts per million, at $n=3$, $d=0.0118921$ and $p=0.0025$; the random-holdout maximum is therefore not a global bound. Values at the stored dispersion nodes are calculated directly, rather than interpolated. Inputs outside $d\in[10^{-6},50]$ or $p\in[0.001,0.999]$ are rejected rather than extrapolated; the direct scalar API does not use the multiplier table and remains available throughout its supported numerical range (the large-$m$ density backend may itself use the density-grid interpolation described above).
 
 \subsection{Support}
 
-For fixed $n$ and $t$, the conditional density in \eqref{eq:conditional_cdf} is non-zero only when $J_n(q)\le t$. Hence its support is $[q_-(t),q_+(t)]$. This identifies the finite integration interval whenever the conditional CDF itself is required.
+For fixed $n\ge2$ and $t>0$, the conditional density in \eqref{eq:conditional_density} is positive for $q_-(t)<q<q_+(t)$ and zero outside this open interval (with zero assigned at its endpoints). Its closed support is therefore $[q_-(t),q_+(t)]$. This identifies the finite integration interval whenever the conditional CDF itself is required.
 
 \begin{thebibliography}{99}
 \small
